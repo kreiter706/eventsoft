@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Seleccionar rol para envío de correos</title>
+    <link rel="stylesheet" href="{% static 'css/seleccionar_rol_envio_correos.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Barra superior -->
+    <header class="top-bar">
+        <div class="top-bar-container">
+            <div class="logo-title">
+                <img src="{% static 'fondos/logosena.png' %}" alt="Logo SENA" class="mini-logo">
+                <h1 class="site-title">ADMINISTRADOR</h1>
+            </div>
+            <nav class="top-menu">
+                <a href="{% url 'seleccionar_evento_envio_correo' %}" class="logout-link">
+                    <i class="fa-solid fa-arrow-left"></i> Volver
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido -->
+    <div class="container">
+        <div class="roles-header">
+            <h2>Selecciona el rol de los usuarios para el envío de correos</h2>
+            <p class="event-name"><strong>Evento:</strong> {{ evento.nombre }}</p>
+        </div>
+
+        <div class="roles-list">
+            {% for rol_id, rol_nombre in roles %}
+            <a href="{% url 'seleccionar_usuarios_envio_correo' evento.id rol_id %}" class="role-card">
+                <i class="fa-solid fa-user-tag"></i>
+                <span>{{ rol_nombre }}</span>
+
+                {% if forloop.counter == 1 %}
+                <img src="{% static 'fondos/imagen4.jpg' %}" alt="Imagen {{ rol_nombre }}" class="role-image">
+                {% elif forloop.counter == 2 %}
+                <img src="{% static 'fondos/imagen5.png' %}" alt="Imagen {{ rol_nombre }}" class="role-image">
+                {% elif forloop.counter == 3 %}
+                <img src="{% static 'fondos/imagen6.png' %}" alt="Imagen {{ rol_nombre }}" class="role-image">
+                {% endif %}
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

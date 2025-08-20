@@ -1,0 +1,8 @@
+<!-- usuarios/inicio_superadmin.html -->
+<h2>Panel Superadmin</h2>
+<p>Hola {{ user.first_name }} ({{ user.email }})</p>
+<ul>
+  <li><a href="{% url 'listar_usuarios' %}">Gestionar usuarios</a></li>
+  <li><a href="#">Gestionar eventos</a></li>
+  <!-- Más enlaces globales -->
+</ul>
